@@ -1,0 +1,47 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - model: superslomo
+  - data: video_dataset
+  - training: default
+  - evaluation: default
+
+# Experiment configuration
+experiment_name: "video_frame_interpolation"
+seed: 42
+device: "auto"  # auto, cuda, mps, cpu
+
+# Paths
+data_dir: "data"
+checkpoint_dir: "checkpoints"
+log_dir: "logs"
+output_dir: "outputs"
+asset_dir: "assets"
+
+# Model configuration
+model:
+  name: "SuperSloMo"
+  pretrained: true
+  
+# Data configuration  
+data:
+  batch_size: 8
+  num_workers: 4
+  video_length: 3  # number of frames to use for interpolation
+  
+# Training configuration
+training:
+  epochs: 100
+  learning_rate: 1e-4
+  weight_decay: 1e-4
+  save_frequency: 10
+  
+# Evaluation configuration
+evaluation:
+  metrics: ["psnr", "ssim", "lpips", "temporal_consistency"]
+  
+# Demo configuration
+demo:
+  port: 8501
+  host: "0.0.0.0"

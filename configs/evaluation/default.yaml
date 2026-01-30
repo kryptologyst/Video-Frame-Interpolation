@@ -1,0 +1,26 @@
+_target_: src.eval.evaluator.Evaluator
+
+# Evaluation configuration
+metrics:
+  - psnr
+  - ssim
+  - lpips
+  - temporal_consistency
+
+# Evaluation parameters
+batch_size: 1  # Use batch size 1 for evaluation
+num_workers: 4
+
+# Metric specific parameters
+psnr:
+  max_val: 1.0
+  
+ssim:
+  data_range: 1.0
+  size_average: true
+  
+lpips:
+  net: "alex"  # alex, vgg, squeezenet
+  
+temporal_consistency:
+  alpha: 0.5  # weight for temporal consistency loss

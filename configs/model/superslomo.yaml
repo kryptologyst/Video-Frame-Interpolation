@@ -1,0 +1,15 @@
+_target_: src.models.superslomo.SuperSloMo
+
+# SuperSloMo model configuration
+input_channels: 6  # 3 channels for each input frame
+hidden_channels: 64
+num_layers: 4
+use_optical_flow: true
+flow_estimation: "pwc"  # pwc, flownet2, farneback
+
+# Training specific parameters
+loss_weights:
+  reconstruction: 1.0
+  perceptual: 0.1
+  temporal_consistency: 0.1
+  optical_flow: 0.05
